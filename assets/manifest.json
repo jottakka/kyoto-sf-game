@@ -1,0 +1,451 @@
+{
+  "model": "gemini-nano-banana-3",
+  "features": {
+    "portrait_1k": {
+      "title": "1K Portrait Base (Real Kyoto + Hero)",
+      "model": "gemini-nano-banana-3",
+      "interaction_id": "v1_ChdEVjhZYThHY0NiV0Uxc2dQakt5eG1BNBIXRFY4WWE4R2NDYldFMXNnUGpLeXhtQTQ",
+      "resolution": "1K",
+      "raw_path": "assets/raw/portrait_1k.png"
+    },
+    "hero_spritesheet": {
+      "title": "Native Alpha Transparency + Likeness",
+      "model": "gemini-nano-banana-3",
+      "interaction_id": "v1_ChdKVTBZYTdxRktycXl5dE1QMU1HeXVRMBIXSlUwWWE3cUZLcnF5eXRNUDFNR3l1UTA",
+      "resolution": "2K",
+      "background": "transparent",
+      "raw_path": "assets/raw/hero_sheet.png"
+    },
+    "props_scene": {
+      "title": "San Francisco Props Showcase",
+      "model": "gemini-nano-banana-3",
+      "interaction_id": "v1_ChdKVTBZYS0yS0k4dmgwX2dQanBhZDBRTRIXSlUwWWEtMktJOHZoMF9nUGpwYWQwUU0",
+      "resolution": "2K",
+      "raw_path": "assets/raw/sf_props_scene.png"
+    },
+    "sf_scene_grounding": {
+      "title": "Google Search Grounding + HEX Palette",
+      "model": "gemini-nano-banana-3",
+      "interaction_id": "v1_ChdKVTBZYV9Uekg2ZUNxdHNQN3V1V2tRdxIXSlUwWWFfVHpINmVDcXRzUDd1dVdrUXc",
+      "resolution": "2K",
+      "tools": [
+        "google_search"
+      ],
+      "raw_path": "assets/raw/sf_scene_full.png"
+    },
+    "layered_svg": {
+      "title": "Layered SVG with Live Editable Text",
+      "model": "gemini-nano-banana-3",
+      "interaction_id": "v1_ChdKVTBZYTUzZ0hkNkMxc2dQbDhmNW1BWRIXSlUwWWE1M2dIZDZDMXNnUGw4ZjVtQVk",
+      "resolution": "1K",
+      "svg_path": "assets/ui/title_logo.svg",
+      "preview_path": "assets/ui/title_logo_preview.png"
+    },
+    "direct_upsampling": {
+      "title": "Direct Upsampling (1K -> 2K)",
+      "model": "gemini-nano-banana-3",
+      "interaction_id": "v1_ChdNbDhZYTVUcUdlUEhpTE1QX0lyaG9RdxIXTWw4WWE1VHFHZVBIaUxNUF9JcmhvUXc",
+      "resolution": "2K",
+      "source_path": "assets/raw/portrait_1k.png",
+      "output_path": "assets/ui/portrait_2k.png"
+    },
+    "kyoto_spritesheet": {
+      "title": "Native Alpha Transparency + Style Consistency",
+      "model": "gemini-nano-banana-3",
+      "interaction_id": "v1_ChdaVTBZYThyMUs5cUhpTE1QNzllRmtRbxIXWlUwWWE4cjFLOXFIaUxNUDc5ZUZrUW8",
+      "resolution": "2K",
+      "background": "transparent",
+      "raw_path": "assets/raw/kyoto_sheet.png"
+    },
+    "sf_layer_decomposition": {
+      "title": "Layer Decomposition (Parallax)",
+      "model": "gemini-nano-banana-3",
+      "interaction_id": "v1_ChdaazBZYTV1TEtxaXl5dE1QNXRhaDRBTRIXWmswWWE1dUxLcWl5eXRNUDV0YWg0QU0",
+      "resolution": "2K",
+      "layer_count": 4,
+      "layer_paths": [
+        "assets/layers/sf_layer_0.png",
+        "assets/layers/sf_layer_1.png",
+        "assets/layers/sf_layer_2.png",
+        "assets/layers/sf_layer_3.png"
+      ]
+    },
+    "multi_object_segmentation": {
+      "title": "Multi-Object Segmentation in One Call",
+      "model": "gemini-nano-banana-3",
+      "interaction_id": "v1_ChdaazBZYV92YkJ2enVpTE1QN3R2Ti1RURIXWmswWWFfdmJCdnp1aUxNUDd0dk4tUVE",
+      "resolution": "2K",
+      "background": "transparent",
+      "raw_paths": [
+        "assets/raw/prop_0.png",
+        "assets/raw/prop_1.png",
+        "assets/raw/prop_2.png",
+        "assets/raw/prop_3.png"
+      ]
+    },
+    "kyoto_super_edit": {
+      "title": "Alpha-Preserving Multi-Turn Edit",
+      "model": "gemini-nano-banana-3",
+      "interaction_id": "v1_ChdaVTBZYThyMUs5cUhpTE1QNzllRmtRbxIXd2swWWE0TDNFdnpleXRNUDI3akgwUVU",
+      "previous_interaction_id": "v1_ChdaVTBZYThyMUs5cUhpTE1QNzllRmtRbxIXWlUwWWE4cjFLOXFIaUxNUDc5ZUZrUW8",
+      "resolution": "2K",
+      "background": "transparent",
+      "raw_path": "assets/raw/kyoto_super_sheet.png"
+    },
+    "surface_normals": {
+      "title": "Camera-Space 3D Surface Normals",
+      "model": "gemini-nano-banana-3",
+      "interaction_id": "v1_ChdxbDhZYThXY005V0J3YlVQa2M3bzJBZxIXcWw4WWE4V2NNOVdCd2JVUGtjN28yQWc",
+      "resolution": "2K",
+      "albedo_path": "assets/ui/portrait_2k.png",
+      "normals_path": "assets/ui/portrait_normals.png"
+    },
+    "hard_mask_editing": {
+      "title": "Hard Mask-Based Editing",
+      "model": "gemini-nano-banana-3",
+      "interaction_id": "v1_Chd0V0FZYTdmZEM4NzcwX2dQZ2MtTDRBTRIXdFdBWWE3ZmRDODc3MF9nUGdjLUw0QU0",
+      "resolution": "1K",
+      "base_path": "assets/raw/portrait_1k.png",
+      "mask_path": "assets/ui/portrait_mask.png",
+      "output_path": "assets/ui/portrait_cool.png",
+      "mask_boxes": [
+        [
+          0.26,
+          0.3,
+          0.56,
+          0.44
+        ],
+        [
+          0.53,
+          0.45,
+          0.81,
+          0.59
+        ]
+      ]
+    },
+    "hero_model_sheet": {
+      "title": "Hero Master Turnaround Sheet",
+      "model": "gemini-nano-banana-3",
+      "interaction_id": "v1_ChdERjhZYTluVk5OeWw1Tm9QNVAzbS1ROBIXREY4WWE5blZOTnlsNU5vUDVQM20tUTg",
+      "resolution": "2K",
+      "background": "transparent",
+      "raw_path": "assets/raw/hero_model_sheet.png"
+    },
+    "kyoto_model_sheet": {
+      "title": "Real Kyoto Master Turnaround Sheet",
+      "model": "gemini-nano-banana-3",
+      "interaction_id": "v1_ChdORjhZYTRQQUhiS2pvX1VQenQtNmtBbxIXTkY4WWE0UEFIYktqb19VUHp0LTZrQW8",
+      "resolution": "2K",
+      "background": "transparent",
+      "raw_path": "assets/raw/kyoto_model_sheet.png"
+    },
+    "hero_jump_8f": {
+      "title": "Hero 8-Frame Jump Arc (4K RGBA)",
+      "model": "gemini-nano-banana-3",
+      "interaction_id": "v1_ChdOVjhZYTg2X0pvaXZ5dE1QaTU2ZmdROBIXTlY4WWE4Nl9Kb2l2eXRNUGk1NmZnUTg",
+      "resolution": "4K",
+      "background": "transparent",
+      "raw_path": "assets/raw/hero_jump_8f.png"
+    },
+    "hero_action_8f": {
+      "title": "Hero 8-Frame Throw, Skid & Cheer (4K RGBA)",
+      "model": "gemini-nano-banana-3",
+      "interaction_id": "v1_ChdObDhZYTRXS0ZwR3Z5dE1QaE1EYXlBNBIXTmw4WWE0V0tGcEd2eXRNUGhNRGF5QTQ",
+      "resolution": "4K",
+      "background": "transparent",
+      "raw_path": "assets/raw/hero_action_8f.png"
+    },
+    "hero_idle_8f": {
+      "title": "Hero 8-Frame Breathing Idle Loop (4K RGBA)",
+      "model": "gemini-nano-banana-3",
+      "interaction_id": "v1_ChdOMThZYTg2ekVxaUN5dE1QMHEyX3VRdxIXTjE4WWE4NnpFcWlDeXRNUDBxMl91UXc",
+      "resolution": "4K",
+      "background": "transparent",
+      "raw_path": "assets/raw/hero_idle_8f.png"
+    },
+    "hero_run_12f": {
+      "title": "Hero 12-Frame Run Cycle (4K RGBA)",
+      "model": "gemini-nano-banana-3",
+      "interaction_id": "v1_ChdOVjhZYTVhZkxKRzJ4ZElQOHQycy1BMBIXTlY4WWE1YWZMSkcyeGRJUDh0MnMtQTA",
+      "resolution": "4K",
+      "background": "transparent",
+      "raw_path": "assets/raw/hero_run_12f.png"
+    },
+    "kyoto_idle_8f": {
+      "title": "Real Kyoto 8-Frame Standing & Sitting Idle (4K RGBA)",
+      "model": "gemini-nano-banana-3",
+      "interaction_id": "v1_ChdyRjhZYTh1LUd2YmR5dE1QdE8yRXFBcxIXckY4WWE4dS1HdmJkeXRNUHRPMkVxQXM",
+      "resolution": "4K",
+      "background": "transparent",
+      "raw_path": "assets/raw/kyoto_idle_8f.png"
+    },
+    "kyoto_run_12f": {
+      "title": "Real Kyoto 12-Frame Gallop Cycle (4K RGBA)",
+      "model": "gemini-nano-banana-3",
+      "interaction_id": "v1_ChdyRjhZYTlES0NMTzl3YlVQNUp6bDRRTRIXckY4WWE5REtDTE85d2JVUDVKemw0UU0",
+      "resolution": "4K",
+      "background": "transparent",
+      "raw_path": "assets/raw/kyoto_run_12f.png"
+    },
+    "kyoto_jump_fetch_8f": {
+      "title": "Real Kyoto 8-Frame Leap & Ball Fetch (4K RGBA)",
+      "model": "gemini-nano-banana-3",
+      "interaction_id": "v1_ChdyRjhZYTV1RkRwbmd5dE1QaGZuSDBBbxIXckY4WWE1dUZEcG5neXRNUGhmbkgwQW8",
+      "resolution": "4K",
+      "background": "transparent",
+      "raw_path": "assets/raw/kyoto_jump_fetch_8f.png"
+    },
+    "kyoto_super_jump_8f": {
+      "title": "Super Zoomies Kyoto 8-Frame Leap & Fetch Edit (4K RGBA)",
+      "model": "gemini-nano-banana-3",
+      "interaction_id": "v1_ChdyRjhZYTV1RkRwbmd5dE1QaGZuSDBBbxIXNmw4WWE2MzlMdFRneXRNUG44YWxvUUU",
+      "previous_interaction_id": "v1_ChdyRjhZYTV1RkRwbmd5dE1QaGZuSDBBbxIXckY4WWE1dUZEcG5neXRNUGhmbkgwQW8",
+      "resolution": "4K",
+      "background": "transparent",
+      "raw_path": "assets/raw/kyoto_super_jump_8f.png"
+    },
+    "kyoto_super_run_12f": {
+      "title": "Super Zoomies Kyoto 12-Frame Gallop Edit (4K RGBA)",
+      "model": "gemini-nano-banana-3",
+      "interaction_id": "v1_ChdyRjhZYTlES0NMTzl3YlVQNUp6bDRRTRIUNmw4WWE3WGtNUEdGeXRNUHo3b0M",
+      "previous_interaction_id": "v1_ChdyRjhZYTlES0NMTzl3YlVQNUp6bDRRTRIXckY4WWE5REtDTE85d2JVUDVKemw0UU0",
+      "resolution": "4K",
+      "background": "transparent",
+      "raw_path": "assets/raw/kyoto_super_run_12f.png"
+    }
+  },
+  "interactions": {
+    "portrait_1k": "v1_ChdEVjhZYThHY0NiV0Uxc2dQakt5eG1BNBIXRFY4WWE4R2NDYldFMXNnUGpLeXhtQTQ",
+    "hero_spritesheet": "v1_ChdKVTBZYTdxRktycXl5dE1QMU1HeXVRMBIXSlUwWWE3cUZLcnF5eXRNUDFNR3l1UTA",
+    "props_scene": "v1_ChdKVTBZYS0yS0k4dmgwX2dQanBhZDBRTRIXSlUwWWEtMktJOHZoMF9nUGpwYWQwUU0",
+    "sf_scene_grounding": "v1_ChdKVTBZYV9Uekg2ZUNxdHNQN3V1V2tRdxIXSlUwWWFfVHpINmVDcXRzUDd1dVdrUXc",
+    "layered_svg": "v1_ChdKVTBZYTUzZ0hkNkMxc2dQbDhmNW1BWRIXSlUwWWE1M2dIZDZDMXNnUGw4ZjVtQVk",
+    "direct_upsampling": "v1_ChdNbDhZYTVUcUdlUEhpTE1QX0lyaG9RdxIXTWw4WWE1VHFHZVBIaUxNUF9JcmhvUXc",
+    "kyoto_spritesheet": "v1_ChdaVTBZYThyMUs5cUhpTE1QNzllRmtRbxIXWlUwWWE4cjFLOXFIaUxNUDc5ZUZrUW8",
+    "sf_layer_decomposition": "v1_ChdaazBZYTV1TEtxaXl5dE1QNXRhaDRBTRIXWmswWWE1dUxLcWl5eXRNUDV0YWg0QU0",
+    "multi_object_segmentation": "v1_ChdaazBZYV92YkJ2enVpTE1QN3R2Ti1RURIXWmswWWFfdmJCdnp1aUxNUDd0dk4tUVE",
+    "kyoto_super_edit": "v1_ChdaVTBZYThyMUs5cUhpTE1QNzllRmtRbxIXd2swWWE0TDNFdnpleXRNUDI3akgwUVU",
+    "surface_normals": "v1_ChdxbDhZYThXY005V0J3YlVQa2M3bzJBZxIXcWw4WWE4V2NNOVdCd2JVUGtjN28yQWc",
+    "hard_mask_editing": "v1_Chd0V0FZYTdmZEM4NzcwX2dQZ2MtTDRBTRIXdFdBWWE3ZmRDODc3MF9nUGdjLUw0QU0",
+    "hero_model_sheet": "v1_ChdERjhZYTluVk5OeWw1Tm9QNVAzbS1ROBIXREY4WWE5blZOTnlsNU5vUDVQM20tUTg",
+    "kyoto_model_sheet": "v1_ChdORjhZYTRQQUhiS2pvX1VQenQtNmtBbxIXTkY4WWE0UEFIYktqb19VUHp0LTZrQW8",
+    "hero_jump_8f": "v1_ChdOVjhZYTg2X0pvaXZ5dE1QaTU2ZmdROBIXTlY4WWE4Nl9Kb2l2eXRNUGk1NmZnUTg",
+    "hero_action_8f": "v1_ChdObDhZYTRXS0ZwR3Z5dE1QaE1EYXlBNBIXTmw4WWE0V0tGcEd2eXRNUGhNRGF5QTQ",
+    "hero_idle_8f": "v1_ChdOMThZYTg2ekVxaUN5dE1QMHEyX3VRdxIXTjE4WWE4NnpFcWlDeXRNUDBxMl91UXc",
+    "hero_run_12f": "v1_ChdOVjhZYTVhZkxKRzJ4ZElQOHQycy1BMBIXTlY4WWE1YWZMSkcyeGRJUDh0MnMtQTA",
+    "kyoto_idle_8f": "v1_ChdyRjhZYTh1LUd2YmR5dE1QdE8yRXFBcxIXckY4WWE4dS1HdmJkeXRNUHRPMkVxQXM",
+    "kyoto_run_12f": "v1_ChdyRjhZYTlES0NMTzl3YlVQNUp6bDRRTRIXckY4WWE5REtDTE85d2JVUDVKemw0UU0",
+    "kyoto_jump_fetch_8f": "v1_ChdyRjhZYTV1RkRwbmd5dE1QaGZuSDBBbxIXckY4WWE1dUZEcG5neXRNUGhmbkgwQW8",
+    "kyoto_super_jump_8f": "v1_ChdyRjhZYTV1RkRwbmd5dE1QaGZuSDBBbxIXNmw4WWE2MzlMdFRneXRNUG44YWxvUUU",
+    "kyoto_super_run_12f": "v1_ChdyRjhZYTlES0NMTzl3YlVQNUp6bDRRTRIUNmw4WWE3WGtNUEdGeXRNUHo3b0M"
+  },
+  "processed": {
+    "sprites": {
+      "hero_run": {
+        "path": "assets/sprites/hero_run_12f.png",
+        "width": 1920,
+        "height": 640,
+        "mode": "RGBA",
+        "transparent_pct": 87.95,
+        "cols": 6,
+        "rows": 2,
+        "frames": 12,
+        "frame_width": 320,
+        "frame_height": 320
+      },
+      "hero_idle": {
+        "path": "assets/sprites/hero_idle_8f.png",
+        "width": 1280,
+        "height": 640,
+        "mode": "RGBA",
+        "transparent_pct": 90.48,
+        "cols": 4,
+        "rows": 2,
+        "frames": 8,
+        "frame_width": 320,
+        "frame_height": 320
+      },
+      "hero_jump": {
+        "path": "assets/sprites/hero_jump_8f.png",
+        "width": 1280,
+        "height": 640,
+        "mode": "RGBA",
+        "transparent_pct": 86.66,
+        "cols": 4,
+        "rows": 2,
+        "frames": 8,
+        "frame_width": 320,
+        "frame_height": 320
+      },
+      "hero_action": {
+        "path": "assets/sprites/hero_action_8f.png",
+        "width": 1280,
+        "height": 640,
+        "mode": "RGBA",
+        "transparent_pct": 85.39,
+        "cols": 4,
+        "rows": 2,
+        "frames": 8,
+        "frame_width": 320,
+        "frame_height": 320
+      },
+      "kyoto_run": {
+        "path": "assets/sprites/kyoto_run_12f.png",
+        "width": 1920,
+        "height": 640,
+        "mode": "RGBA",
+        "transparent_pct": 80.99,
+        "cols": 6,
+        "rows": 2,
+        "frames": 12,
+        "frame_width": 320,
+        "frame_height": 320
+      },
+      "kyoto_super_run": {
+        "path": "assets/sprites/kyoto_super_run_12f.png",
+        "width": 1920,
+        "height": 640,
+        "mode": "RGBA",
+        "transparent_pct": 78.78,
+        "cols": 6,
+        "rows": 2,
+        "frames": 12,
+        "frame_width": 320,
+        "frame_height": 320
+      },
+      "kyoto_idle": {
+        "path": "assets/sprites/kyoto_idle_8f.png",
+        "width": 1280,
+        "height": 640,
+        "mode": "RGBA",
+        "transparent_pct": 77.09,
+        "cols": 4,
+        "rows": 2,
+        "frames": 8,
+        "frame_width": 320,
+        "frame_height": 320
+      },
+      "kyoto_jump": {
+        "path": "assets/sprites/kyoto_jump_fetch_8f.png",
+        "width": 1280,
+        "height": 640,
+        "mode": "RGBA",
+        "transparent_pct": 80.15,
+        "cols": 4,
+        "rows": 2,
+        "frames": 8,
+        "frame_width": 320,
+        "frame_height": 320
+      },
+      "kyoto_super_jump": {
+        "path": "assets/sprites/kyoto_super_jump_8f.png",
+        "width": 1280,
+        "height": 640,
+        "mode": "RGBA",
+        "transparent_pct": 78.13,
+        "cols": 4,
+        "rows": 2,
+        "frames": 8,
+        "frame_width": 320,
+        "frame_height": 320
+      }
+    },
+    "props": {
+      "tennis_ball": {
+        "path": "assets/props/tennis_ball.png",
+        "width": 160,
+        "height": 160,
+        "mode": "RGBA",
+        "transparent_pct": 39.59
+      },
+      "sourdough": {
+        "path": "assets/props/sourdough.png",
+        "width": 160,
+        "height": 160,
+        "mode": "RGBA",
+        "transparent_pct": 58.32
+      },
+      "cable_car_bell": {
+        "path": "assets/props/cable_car_bell.png",
+        "width": 160,
+        "height": 160,
+        "mode": "RGBA",
+        "transparent_pct": 73.36
+      },
+      "fire_hydrant": {
+        "path": "assets/props/fire_hydrant.png",
+        "width": 160,
+        "height": 160,
+        "mode": "RGBA",
+        "transparent_pct": 75.57
+      }
+    },
+    "layers": [
+      {
+        "path": "assets/layers/sf_layer_0.png",
+        "width": 2720,
+        "height": 1530,
+        "mode": "RGB",
+        "transparent_pct": 0.0
+      },
+      {
+        "path": "assets/layers/sf_layer_1.png",
+        "width": 2720,
+        "height": 1530,
+        "mode": "RGBA",
+        "transparent_pct": 85.76
+      },
+      {
+        "path": "assets/layers/sf_layer_2.png",
+        "width": 2720,
+        "height": 1530,
+        "mode": "RGBA",
+        "transparent_pct": 73.71
+      },
+      {
+        "path": "assets/layers/sf_layer_3.png",
+        "width": 2720,
+        "height": 1530,
+        "mode": "RGBA",
+        "transparent_pct": 84.27
+      }
+    ],
+    "ui": {
+      "portrait_2k": {
+        "path": "assets/ui/portrait_2k.png",
+        "width": 2048,
+        "height": 2048,
+        "mode": "RGB",
+        "transparent_pct": 0.0
+      },
+      "portrait_cool": {
+        "path": "assets/ui/portrait_cool.png",
+        "width": 1024,
+        "height": 1024,
+        "mode": "RGB",
+        "transparent_pct": 0.0
+      },
+      "portrait_mask": {
+        "path": "assets/ui/portrait_mask.png",
+        "width": 1024,
+        "height": 1024,
+        "mode": "RGB",
+        "transparent_pct": 0.0
+      },
+      "portrait_normals": {
+        "path": "assets/ui/portrait_normals.png",
+        "width": 2048,
+        "height": 2048,
+        "mode": "RGB",
+        "transparent_pct": 0.0
+      },
+      "title_logo_preview": {
+        "path": "assets/ui/title_logo_preview.png",
+        "width": 1376,
+        "height": 768,
+        "mode": "RGB",
+        "transparent_pct": 0.0
+      }
+    }
+  }
+}

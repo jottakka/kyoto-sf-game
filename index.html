@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kyoto in SF — Golden Gate Run</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <div id="stage-shell">
+      <canvas id="game-canvas" width="1280" height="720"></canvas>
+
+      <!-- Live HUD Overlay -->
+      <header id="hud" class="hud hidden" aria-label="Game HUD">
+        <div class="hud-left">
+          <div class="portrait-frame" id="hud-portrait-frame">
+            <img id="hud-portrait-img" src="assets/ui/portrait_2k.png" alt="Player and Kyoto" />
+            <span class="zoomies-badge hidden" id="hud-zoomies-badge">ZOOMIES!</span>
+          </div>
+          <div class="hud-stats">
+            <div class="hearts" id="hud-hearts" aria-label="Health"></div>
+            <div class="score-row">
+              <span class="pill-label">SCORE</span>
+              <strong id="hud-score">0</strong>
+              <span class="combo-pill hidden" id="hud-combo">x2</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hud-center">
+          <div class="zone-badge" id="hud-zone">Crissy Field</div>
+          <div class="progress-track" title="Distance to Golden Gate Overlook">
+            <div class="progress-fill" id="hud-progress-fill"></div>
+            <span class="progress-text" id="hud-distance">0m / 3000m</span>
+          </div>
+        </div>
+
+        <div class="hud-right">
+          <div class="zoomies-meter-box" title="Collect 3 Cable Car Bells or Press Z when full">
+            <div class="zoomies-label">
+              <span>GOLDEN ZOOMIES</span>
+              <span id="hud-zoomies-pct">0%</span>
+            </div>
+            <div class="zoomies-track">
+              <div class="zoomies-fill" id="hud-zoomies-fill"></div>
+            </div>
+          </div>
+          <button id="btn-hud-switch" class="icon-btn switch-btn" type="button" title="Switch between Pascal and Kyoto (Q or Tab)">
+            🧍 Pascal
+          </button>
+          <button id="btn-hud-lab" class="icon-btn" type="button" title="Open Nano Banana 3 Lab (L)">
+            <span>🍌</span> NB3 Lab
+          </button>
+          <button id="btn-hud-mute" class="icon-btn" type="button" title="Toggle Sound (M)">🔊</button>
+        </div>
+      </header>
+
+      <!-- Loading Overlay -->
+      <div id="loading-overlay" class="overlay">
+        <div class="card loading-card">
+          <div class="badge-pill">Powered by Gemini Nano Banana 3</div>
+          <h1>Loading San Francisco...</h1>
+          <p id="loading-status">Preparing RGBA spritesheets &amp; parallax layers</p>
+          <div class="loading-bar"><div id="loading-bar-fill"></div></div>
+        </div>
+      </div>
+
+      <!-- Title Screen Overlay -->
+      <div id="title-overlay" class="overlay hidden">
+        <div class="card title-card">
+          <div class="title-hero-grid">
+            <div class="title-logo-slot" id="title-logo-slot">
+              <img src="assets/ui/title_logo_preview.png" alt="Kyoto in SF" />
+            </div>
+            <div class="title-portrait-box">
+              <canvas id="title-portrait-canvas" width="256" height="256"></canvas>
+              <span class="caption-chip">Move cursor to relight via NB3 3D Normals</span>
+            </div>
+          </div>
+
+          <p class="tagline">
+            Dash across golden-hour San Francisco as <strong>Pascal</strong> and his Golden Retriever <strong>Kyoto</strong>!
+            Switch between Pascal &amp; Kyoto anytime, throw balls for Kyoto to fetch, bark-dash through seagulls, and trigger
+            <strong>Golden Zoomies</strong> before reaching Golden Gate Overlook.
+          </p>
+
+          <div class="controls-grid">
+            <div><kbd>A</kbd><kbd>D</kbd> / <kbd>←</kbd><kbd>→</kbd> Run</div>
+            <div><kbd>Space</kbd> / <kbd>W</kbd> Jump &amp; Double Jump</div>
+            <div><kbd>E</kbd> / <kbd>Shift</kbd> Throw Ball / Bark Dash</div>
+            <div><kbd>Q</kbd> / <kbd>Tab</kbd> Switch Pascal ⇄ Kyoto</div>
+            <div><kbd>Z</kbd> Activate Golden Zoomies</div>
+            <div><kbd>L</kbd> NB3 Lab · <kbd>M</kbd> Mute</div>
+          </div>
+
+          <div class="title-actions">
+            <button id="btn-play" class="btn primary" type="button">PLAY GOLDEN GATE RUN</button>
+            <button id="btn-open-lab" class="btn secondary" type="button">🍌 Nano Banana 3 Lab</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Victory / Game Over / Pause Overlay -->
+      <div id="end-overlay" class="overlay hidden">
+        <div class="card end-card">
+          <div class="badge-pill" id="end-badge">GOLDEN GATE OVERLOOK</div>
+          <h2 id="end-title">You Made It!</h2>
+          <p id="end-subtitle">Kyoto is the best boy in San Francisco.</p>
+          <div class="end-stats">
+            <div><span>Final Score</span><strong id="end-score">0</strong></div>
+            <div><span>Distance</span><strong id="end-distance">0m</strong></div>
+            <div><span>Treats Fetched</span><strong id="end-fetched">0</strong></div>
+          </div>
+          <div class="title-actions">
+            <button id="btn-restart" class="btn primary" type="button">Play Again</button>
+            <button id="btn-endless" class="btn secondary hidden" type="button">Endless Sunset Mode</button>
+            <button id="btn-end-lab" class="btn secondary" type="button">🍌 NB3 Lab</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Nano Banana 3 Feature Lab Modal -->
+      <div id="lab-overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-label="Nano Banana 3 Feature Lab">
+        <div class="lab-modal">
+          <div class="lab-header">
+            <div>
+              <span class="badge-pill">gemini-nano-banana-3</span>
+              <h2>Nano Banana 3 Feature Lab</h2>
+            </div>
+            <button id="btn-close-lab" class="icon-btn" type="button">✕ Close</button>
+          </div>
+
+          <div class="lab-tabs" id="lab-tabs">
+            <button class="lab-tab active" data-tab="rgba">1. Native RGBA</button>
+            <button class="lab-tab" data-tab="edit">2. Alpha Edit</button>
+            <button class="lab-tab" data-tab="layers">3. Layer Split</button>
+            <button class="lab-tab" data-tab="seg">4. Multi-Seg</button>
+            <button class="lab-tab" data-tab="svg">5. Live SVG</button>
+            <button class="lab-tab" data-tab="mask">6. Hard Mask</button>
+            <button class="lab-tab" data-tab="normals">7. 3D Normals</button>
+            <button class="lab-tab" data-tab="upscale">8. Upsample 2K</button>
+          </div>
+
+          <div class="lab-body" id="lab-body"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
