@@ -6,6 +6,8 @@ const BASE_GROUND_Y = 592;
 const GOAL_METERS = 3000;
 const PX_PER_METER = 18;
 const BLEND_DURATION = 0.09;
+const HERO_DRAW_SIZE = 268;
+const KYOTO_DRAW_SIZE = 144;
 
 const ZONES = [
   { name: "Crissy Field", startM: 0, tint: "rgba(255, 210, 140, 0.0)" },
@@ -252,8 +254,8 @@ export class KyotoSFGame {
     k.dashTimer = 0.24;
     k.barkCooldown = 0.65;
     k.vx = k.facing * 640;
-    k.squashX = 1.15;
-    k.squashY = 0.88;
+    k.squashX = 1.07;
+    k.squashY = 0.94;
     this.sound.bark();
     this._spawnSparkles(k.x + k.facing * 24, k.y - 44, 14, "#F6C945");
     this._addPopup(k.x, k.y - 96, "WOOF DASH!", "#F6C945");
@@ -447,8 +449,8 @@ export class KyotoSFGame {
           entity.y >= plat.y
         ) {
           if (!entity.onGround && entity.vy > 210) {
-            entity.squashX = 1.1;
-            entity.squashY = 0.9;
+            entity.squashX = 1.06;
+            entity.squashY = 0.94;
             entity.landingTimer = 0.14;
             this._spawnDust(entity.x, plat.y, 4);
           }
@@ -463,8 +465,8 @@ export class KyotoSFGame {
     const gY = this.groundY(entity.x);
     if (entity.y >= gY) {
       if (!entity.onGround && entity.vy > 210) {
-        entity.squashX = 1.12;
-        entity.squashY = 0.88;
+        entity.squashX = 1.06;
+        entity.squashY = 0.94;
         entity.landingTimer = 0.14;
         this._spawnDust(entity.x, gY, 5);
       }
@@ -529,16 +531,16 @@ export class KyotoSFGame {
         this.coyoteTimer = 0;
         this.jumpBuffer = 0;
         entity.jumpsLeft = 1;
-        entity.squashX = 0.88;
-        entity.squashY = 1.12;
+        entity.squashX = 0.94;
+        entity.squashY = 1.06;
         this._spawnDust(entity.x, entity.y, 7);
         this.sound.jump();
       } else if (entity.jumpsLeft > 0) {
         entity.vy = jump2;
         entity.jumpsLeft -= 1;
         this.jumpBuffer = 0;
-        entity.squashX = 0.9;
-        entity.squashY = 1.1;
+        entity.squashX = 0.95;
+        entity.squashY = 1.05;
         this._spawnDust(entity.x, entity.y - 10, 8);
         this.sound.doubleJump();
       }
@@ -900,7 +902,7 @@ export class KyotoSFGame {
     }
   }
 
-  _poseFromAnim(name, frameIdx, drawSize, isKyoto = false) {
+  _poseFromAnim(name, frameIdx, drawSize, isKyoto = false, tilt = 0) {
     const meta = this.assets.animManifest[name];
     const sheet = this.assets.anims[name];
     const frames = meta?.frames || 1;
@@ -910,10 +912,11 @@ export class KyotoSFGame {
         sheet,
         cols: meta?.cols || 6,
         cellSize: meta?.cellSize || 320,
-        baselineNormY: meta?.baselineNormY || 300 / 320,
+        baselineNormY: meta?.baselineNormY || 288 / 320,
         frame: ((frameIdx % frames) + frames) % frames,
         drawSize,
         isKyoto,
+        tilt,
       },
     };
   }
@@ -923,71 +926,50 @@ export class KyotoSFGame {
     const m = this.assets.animManifest;
 
     if (this.victoryTriggered && !this.endlessMode) {
+      const meta = m.hero_jump;
+      const f = Math.min(meta.frames - 1, 6 + (Math.floor(this.worldTime * 4) % 2));
       return {
         animKey: "hero_victory",
-        pose: {
-          sheet: this.assets.sprites.hero_action,
-          cols: 4,
-          cellSize: 320,
-          baselineNormY: 304 / 320,
-          frame: 7,
-          drawSize: 212,
-          isKyoto: false,
-        },
+        pose: this._poseFromAnim("hero_jump", f, HERO_DRAW_SIZE, false, 0).pose,
       };
     }
     if (h.hurtTimer > 0) {
+      const meta = m.hero_jump;
+      const f = Math.min(meta.frames - 1, 10);
       return {
         animKey: "hero_hurt",
-        pose: {
-          sheet: this.assets.sprites.hero_action,
-          cols: 4,
-          cellSize: 320,
-          baselineNormY: 304 / 320,
-          frame: 6,
-          drawSize: 212,
-          isKyoto: false,
-        },
+        pose: this._poseFromAnim("hero_jump", f, HERO_DRAW_SIZE, false, -0.14).pose,
       };
     }
     if (h.throwTimer > 0) {
       const meta = m.hero_throw;
       const frac = 1 - h.throwTimer / this.throwDuration;
       const f = Math.min(meta.frames - 1, Math.floor(frac * meta.frames));
-      return this._poseFromAnim("hero_throw", f, 268, false);
+      return this._poseFromAnim("hero_throw", f, HERO_DRAW_SIZE, false);
     }
     if (!h.onGround) {
       const meta = m.hero_jump;
       const arcFrames = Math.max(1, meta.frames - 3);
       const t = Math.max(0, Math.min(1, (h.vy + 660) / 1320));
       const f = Math.min(meta.frames - 3, 2 + Math.floor(t * (arcFrames - 1)));
-      return this._poseFromAnim("hero_jump", f, 268, false);
+      return this._poseFromAnim("hero_jump", f, HERO_DRAW_SIZE, false);
     }
     if (h.landingTimer > 0) {
       const meta = m.hero_jump;
       const f = h.landingTimer > 0.07 ? meta.frames - 2 : meta.frames - 1;
-      return this._poseFromAnim("hero_jump", Math.max(0, f), 268, false);
+      return this._poseFromAnim("hero_jump", Math.max(0, f), HERO_DRAW_SIZE, false);
     }
     if (h.skidding) {
-      const f = Math.floor(this.worldTime * 12) % 2 === 0 ? 4 : 5;
       return {
         animKey: "hero_skid",
-        pose: {
-          sheet: this.assets.sprites.hero_action,
-          cols: 4,
-          cellSize: 320,
-          baselineNormY: 304 / 320,
-          frame: f,
-          drawSize: 212,
-          isKyoto: false,
-        },
+        pose: this._poseFromAnim("hero_run", 4, HERO_DRAW_SIZE, false, -0.12).pose,
       };
     }
     if (Math.abs(h.vx) > 20) {
-      return this._poseFromAnim("hero_run", Math.floor(h.runPhase), 268, false);
+      return this._poseFromAnim("hero_run", Math.floor(h.runPhase), HERO_DRAW_SIZE, false);
     }
     const idleFps = m.hero_idle?.fps || 20;
-    return this._poseFromAnim("hero_idle", Math.floor(h.idleTime * idleFps), 268, false);
+    return this._poseFromAnim("hero_idle", Math.floor(h.idleTime * idleFps), HERO_DRAW_SIZE, false);
   }
 
   _resolveKyotoPose() {
@@ -996,38 +978,31 @@ export class KyotoSFGame {
     const isSuper = this.zoomiesTimer > 0;
 
     if (!k.onGround) {
-      if (isSuper && this.assets.sprites.kyoto_super_jump) {
-        const f = k.vy < -320 ? 1 : k.vy <= 180 ? 2 : 3;
+      if (isSuper && this.assets.anims.kyoto_super_run) {
+        const f = k.vy < -260 ? 7 : k.vy <= 180 ? 8 : 9;
+        const tilt = k.vy < -200 ? -0.2 : k.vy > 200 ? 0.16 : -0.04;
         return {
           animKey: "kyoto_super_jump",
-          pose: {
-            sheet: this.assets.sprites.kyoto_super_jump,
-            cols: 4,
-            cellSize: 320,
-            baselineNormY: 304 / 320,
-            frame: f,
-            drawSize: 112,
-            isKyoto: true,
-          },
+          pose: this._poseFromAnim("kyoto_super_run", f, KYOTO_DRAW_SIZE, true, tilt).pose,
         };
       }
       const meta = m.kyoto_jump;
       const arcFrames = Math.max(1, meta.frames - 3);
       const t = Math.max(0, Math.min(1, (k.vy + 590) / 1180));
       const f = Math.min(meta.frames - 3, 2 + Math.floor(t * (arcFrames - 1)));
-      return this._poseFromAnim("kyoto_jump", f, 142, true);
+      return this._poseFromAnim("kyoto_jump", f, KYOTO_DRAW_SIZE, true);
     }
     if (k.landingTimer > 0) {
       const meta = m.kyoto_jump;
       const f = k.landingTimer > 0.07 ? meta.frames - 2 : meta.frames - 1;
-      return this._poseFromAnim("kyoto_jump", Math.max(0, f), 142, true);
+      return this._poseFromAnim("kyoto_jump", Math.max(0, f), KYOTO_DRAW_SIZE, true);
     }
     if (Math.abs(k.vx) > 25) {
       const animName = isSuper ? "kyoto_super_run" : "kyoto_run";
-      return this._poseFromAnim(animName, Math.floor(k.runPhase), 154, true);
+      return this._poseFromAnim(animName, Math.floor(k.runPhase), KYOTO_DRAW_SIZE, true);
     }
     const idleFps = m.kyoto_idle?.fps || 20;
-    return this._poseFromAnim("kyoto_idle", Math.floor(k.idleTime * idleFps), 136, true);
+    return this._poseFromAnim("kyoto_idle", Math.floor(k.idleTime * idleFps), KYOTO_DRAW_SIZE, true);
   }
 
   _currentZone() {
@@ -1180,6 +1155,7 @@ export class KyotoSFGame {
     ctx.globalAlpha = alpha;
     ctx.translate(screenX, worldY);
     ctx.scale(facing * squashX, squashY);
+    if (pose.tilt) ctx.rotate(pose.tilt);
     ctx.drawImage(
       sheet,
       sx,

@@ -3,7 +3,7 @@ import { KyotoSFGame } from "./game.js";
 import { NB3LabModal } from "./nb3lab.js";
 import { NormalRelighter } from "./relight.js";
 
-const ASSET_VER = "v=4";
+const ASSET_VER = "v=5";
 
 function loadImage(src) {
   return new Promise((resolve, reject) => {
@@ -30,8 +30,6 @@ async function loadAllAssets(onProgress) {
 
   const queue = [
     ...animKeys.map((k) => [`anims.${k}`, animManifest[k].path]),
-    ["sprites.hero_action", "assets/sprites/hero_action_8f.png"],
-    ["sprites.kyoto_super_jump", "assets/sprites/kyoto_super_jump_8f.png"],
     ["props.tennis_ball", "assets/props/tennis_ball.png"],
     ["props.sourdough", "assets/props/sourdough.png"],
     ["props.cable_car_bell", "assets/props/cable_car_bell.png"],

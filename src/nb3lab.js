@@ -96,7 +96,7 @@ export class NB3LabModal {
         </div>
         <div class="lab-panel">
           <h3 id="lab-sheet-title">Hero Run (24 FPS Loop)</h3>
-          <img id="lab-sheet-img" class="lab-alpha-img checker-bg" src="${firstMeta.path || "assets/sprites_v2/hero_run.png"}?v=4" alt="Sprite Atlas" />
+          <img id="lab-sheet-img" class="lab-alpha-img checker-bg" src="${firstMeta.path || "assets/sprites_v2/hero_run.png"}?v=5" alt="Sprite Atlas" />
         </div>
       </div>
     `;
@@ -137,7 +137,7 @@ export class NB3LabModal {
       fpsSlider.value = String(meta.fps || 24);
       fpsVal.textContent = String(meta.fps || 24);
       sheetTitle.textContent = `${meta.label} (${meta.frames} frames)`;
-      sheetImg.src = `${meta.path}?v=4`;
+      sheetImg.src = `${meta.path}?v=5`;
       seamReadout.innerHTML = ` · Center X: <strong>${meta.medianCenterX ?? "--"}px</strong> · Alpha: <strong>${meta.alphaPct ?? "--"}%</strong> · Seam L1: <strong>${meta.seamError ?? "--"}</strong> · Max Head Jump: <strong>${meta.maxHeadJumpPx ?? 0}px</strong>`;
     };
 
@@ -218,11 +218,11 @@ export class NB3LabModal {
       <div class="lab-grid-2" style="margin-top:14px">
         <div class="lab-panel">
           <h3>Base Gallop Atlas</h3>
-          <img class="checker-bg" src="${baseMeta.path}?v=4" alt="Base Kyoto Atlas" />
+          <img class="checker-bg" src="${baseMeta.path}?v=5" alt="Base Kyoto Atlas" />
         </div>
         <div class="lab-panel">
           <h3>Super Zoomies Cape Atlas</h3>
-          <img class="checker-bg" src="${superMeta.path}?v=4" alt="Super Kyoto Atlas" />
+          <img class="checker-bg" src="${superMeta.path}?v=5" alt="Super Kyoto Atlas" />
         </div>
       </div>
     `;
